@@ -48,7 +48,7 @@ def XYZtoRGB(X, Y, Z, **kwargs):
     **gamma: Gamma value if no rgb_space furnished (no gamma correction will be used as default if no rgb_space defined when using matrix)
     **rgb_space: RGB model name used for conversion from RefRGBWorkingSpace (sRGB is default)
     :return: RGB tuple (0;255) """
-    if 'matrix' in kwargs and isinstance(kwargs['matrix'], np.matrix):
+    if 'matrix' in kwargs:
         m = kwargs['matrix']
         g = kwargs['gamma'] if 'gamma' in kwargs else 0.0
     else:
@@ -56,7 +56,7 @@ def XYZtoRGB(X, Y, Z, **kwargs):
         m = RefRGBWorkingSpace.get_RGBWorkingSpace(rgb_space, to='RGB')
         g = rgb_space
 
-    xyz = np.matrix([X, Y, Z])
+    xyz = np.array([X, Y, Z])
     xyz = xyz / 100.0
     rgb = np.dot(m, xyz.T)
 
@@ -76,7 +76,7 @@ def RGBtoXYZ(R, G, B, **kwargs):
     **gamma: Gamma value if no rgb_space furnished (no gamma correction will be used as default if no rgb_space defined when using matrix)
     **rgb_space (str): RGB model name used for conversion from RefRGBWorkingSpace (sRGB is default)
     :return: XYZ tuple """
-    if 'matrix' in kwargs and isinstance(kwargs['matrix'], np.matrix):
+    if 'matrix' in kwargs:
         m = kwargs['matrix']
         g = kwargs['gamma'] if 'gamma' in kwargs else 0.0
     else:
@@ -84,7 +84,7 @@ def RGBtoXYZ(R, G, B, **kwargs):
         m = RefRGBWorkingSpace.get_RGBWorkingSpace(rgb_space, to='XYZ')
         g = rgb_space
 
-    rgb = np.matrix([gamma_expand(R / 255.0, gamma=g),
+    rgb = np.array( [gamma_expand(R / 255.0, gamma=g),
                      gamma_expand(G / 255.0, gamma=g),
                      gamma_expand(B / 255.0, gamma=g)])
     xyz = np.dot(m, rgb.T)
@@ -329,8 +329,8 @@ def RGBtoYUV(R, G, B):
     :param G: green value (0;255)
     :param B: blue value (0;255)
     :return: YUV tuple (Y0;1 U-0.436-0.436 V-0.615-0.615) """
-    rgb = np.matrix([R, G, B]) / 255.0  # Scale RGB
-    m = np.matrix([[0.299, 0.587, 0.114],
+    rgb = np.array([R, G, B]) / 255.0  # Scale RGB
+    m = np.array([[0.299, 0.587, 0.114],
                    [-0.14713, -0.28886, 0.436],
                    [0.615, -0.51498, -0.10001]])
 
@@ -345,8 +345,8 @@ def YUVtoRGB(Y, U, V):
     :param U: U value (-0.436;0.436)
     :param V: V value (-0.615;0.615)
     :return: RGB tuple (0;255) """
-    YUV = np.matrix([Y, U, V])
-    m = np.matrix([[1.0, 0.0, 1.13983],
+    YUV = np.array([Y, U, V])
+    m = np.array([[1.0, 0.0, 1.13983],
                    [1.0, -0.39465, -0.58060],
                    [1.0, 2.03211, 0.0]])
 
@@ -361,8 +361,8 @@ def RGBtoYIQ(R, G, B):
     :param G: green value (0;255)
     :param B: blue value (0;255)
     :return: YIQ tuple (Y0;1 IQ-1;1) """
-    rgb = np.matrix([R, G, B]) / 255.0  # Scale RGB
-    m = np.matrix([[0.299, 0.587, 0.114],
+    rgb = np.array([R, G, B]) / 255.0  # Scale RGB
+    m = np.array([[0.299, 0.587, 0.114],
                    [0.595716, -0.274453, -0.321263],
                    [0.211456, -0.522591, 0.311135]])
 
@@ -377,8 +377,8 @@ def YIQtoRGB(Y, I, Q):
     :param I: I value (-1;1)
     :param Q: Q value (-1;1)
     :return: RGB tuple (0;255) """
-    YIQ = np.matrix([Y, I, Q])
-    m = np.matrix([[1.0, 0.9563, 0.6210],
+    YIQ = np.array([Y, I, Q])
+    m = np.array([[1.0, 0.9563, 0.6210],
                    [1.0, -0.2721, -0.6474],
                    [1.00, -1.1070, 1.7046]])
 
@@ -415,15 +415,14 @@ def YCbCrtoRGB(Y, Cb, Cr):
 
     return tuple(int(i) for i in (R, G, B))
 
-
 def RGBtoYDbDr(R, G, B):
     """ convert RGB to YDbDr (SECAM & PAL-N) color
     :param R: red value (0;255)
     :param G: green value (0;255)
     :param B: blue value (0;255)
     :return: YDbDr tuple (Y0;1 Dx-1.333;1.333) """
-    rgb = np.matrix([R, G, B]) / 255.0  # Scale RGB
-    m = np.matrix([[0.299, 0.587, 0.114],
+    rgb = np.array([R, G, B]) / 255.0  # Scale RGB
+    m = np.array([[0.299, 0.587, 0.114],
                    [-0.450, -0.883, 1.333],
                    [-1.333, 1.116, 0.217]])
 
@@ -438,8 +437,8 @@ def YDbDrtoRGB(Y, Db, Dr):
     :param Db: Db value (-1.333;1.333)
     :param Dr: Dr value (-1.333;1.333)
     :return: RGB tuple (0;255) """
-    YDbDr = np.matrix([Y, Db, Dr])
-    m = np.matrix([[1.0, 0.000092303716148, -0.525912630661865],
+    YDbDr = np.array([Y, Db, Dr])
+    m = np.array([[1.0, 0.000092303716148, -0.525912630661865],
                    [1.0, -0.129132898890509, 0.267899328207599],
                    [1.00, 0.664679059978955, -0.000079202543533]])
 

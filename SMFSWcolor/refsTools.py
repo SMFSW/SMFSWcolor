@@ -34,9 +34,9 @@ class RefAdaptation(object):
         :param invert: to illuminant
         :return: coefs list from srch in dAdaptation dict """
         if adapt == 'None':
-            ma = np.matrix(cls.ref_Adaptation.get('XYZ Scaling'))
+            ma = np.array(cls.ref_Adaptation.get('XYZ Scaling'))
         else:
-            ma = np.matrix(cls.ref_Adaptation.get(adapt))
+            ma = np.array(cls.ref_Adaptation.get(adapt))
 
         return ma if invert is False else ma.I
 
@@ -343,9 +343,9 @@ class RefRGBWorkingSpace(object):
         :param D50: default illuminant D50 (set to False if Bradford adaptation to D50 is needed)
         :return: XYZ to RGB matrix """
         if to == 'XYZ':
-            return np.matrix(cls.dRGBWorkingSpace_matrix.get(int(D50 ^ True)).get(space)[1])
+            return np.array(cls.dRGBWorkingSpace_matrix.get(int(D50 ^ True)).get(space)[1])
         elif to == 'RGB':
-            return np.matrix(cls.dRGBWorkingSpace_matrix.get(int(D50 ^ True)).get(space)[2])
+            return np.array(cls.dRGBWorkingSpace_matrix.get(int(D50 ^ True)).get(space)[2])
         else:
             raise ValueError
 
@@ -373,7 +373,7 @@ class RefRGBWorkingSpace(object):
             mtx[0, i] = x / y
             mtx[1, i] = 1.0
             mtx[2, i] = (1.0 - x - y) / y
-        mtx = np.matrix(mtx)
+        mtx = np.array(mtx)
 
         # Compute XYZ reference source and destination reference white
         xyz_ref_w, rgb_ref_w = 0, 0
@@ -382,15 +382,15 @@ class RefRGBWorkingSpace(object):
                 custom = True
                 if len(j) == 3:     # XYZ model given
                     # TODO: see about required scale
-                    tmp = np.matrix(j)
+                    tmp = np.array(j)
                     tmp /= 100.0
                 elif len(j) == 2:   # xy chromacity coordinates given
-                    tmp = np.matrix([j[0] / j[1], 1.0, (1.0 - j[0] - j[1]) / j[1]])
+                    tmp = np.array([j[0] / j[1], 1.0, (1.0 - j[0] - j[1]) / j[1]])
                 else:
                     raise ValueError
             else:
                 custom = False
-                tmp = np.matrix(RefWhitePoint.dWhitePoint.get(j)[0])
+                tmp = np.array(RefWhitePoint.dWhitePoint.get(j)[0])
                 tmp /= 100.0
 
             if i == 0:
@@ -421,7 +421,7 @@ class RefRGBWorkingSpace(object):
                 diag = np.zeros((3, 3))
                 for i in range(3):
                     diag[i, i] = crd_d[0, i] / crd_s[0, i]
-                diag = np.matrix(diag)
+                diag = np.array(diag)
 
                 ma = ma.transpose()
                 t = np.dot(diag, ma)
@@ -782,11 +782,11 @@ class RefIlluminantAdaptation(object):
         :param adaptation: Adaptation method used
         :return: coefs list from srch in ref_illumAdapt_matrix dict """
         if frm == to:
-            return np.matrix([1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0])
+            return np.array([[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]])
         else:
             for key, value in cls.dfields_IllumAdapt.items():
                 if value == adaptation:
-                    return np.matrix(cls.ref_illumAdapt_matrix.get(frm).get(to)[key])
+                    return np.array(cls.ref_illumAdapt_matrix.get(frm).get(to)[key])
 
 
 if __name__ == "__main__":
