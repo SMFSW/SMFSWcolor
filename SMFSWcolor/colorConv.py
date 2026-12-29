@@ -196,13 +196,13 @@ def CIELabtoXYZ(CL, Ca, Cb, obs):   # Lab - XYZ
     :param obs: observer (CIEObs class or class inheriting from it)
     :return: XYZ tuple """
     Y = (CL + 16.0) / 116.0
-    xyz = [Ca / (500.0 + Y), Y, (Y - Cb) / 200.0]
+    xyz = [Y + Ca / 500.0, Y, Y - Cb / 200.0]
 
     for i in range(len(xyz)):
         if pow(xyz[i], 3) > 0.008856:
             xyz[i] = pow(xyz[i], 3)
         else:
-            xyz[i] = ((xyz[i] - 16.0) / 116.0) / 7.787
+            xyz[i] = (xyz[i] - 16.0 / 116.0) / 7.787
 
     xyz[0] *= obs.ref_X
     xyz[1] *= obs.ref_Y

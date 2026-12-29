@@ -283,8 +283,7 @@ class ColXYZ(cB, RefXYZSpectral):
         :param col: either CIE-L*ab tuple or ColCIELab class
         :return: XYZ class """
         tmp = self._parse_input(cCIELab.ColCIELab, *col)
-        tmp.append(self)    # append self for observer reference
-        self.X, self.Y, self.Z = CIELabtoXYZ(*tmp)
+        self.X, self.Y, self.Z = CIELabtoXYZ(*tmp, obs=self)
         return self
 
     @cB.cancel_on(TypeError)
